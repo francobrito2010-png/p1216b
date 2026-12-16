@@ -93,6 +93,10 @@
   function closeReel() { vw.hidden = true; cur = -1; vids.forEach(v => v.pause()); document.body.classList.remove('lock'); last?.focus?.({ preventScroll: true }) }
   $('.x', vw).onclick = closeReel
   snd.onclick = () => { const m = !snd.classList.contains('off'); snd.classList.toggle('off', m); vids.forEach(v => v.muted = m) }
+  const go = d => vs.scrollTo({ top: (cur + d) * vs.clientHeight, behavior: 'smooth' })
+  $$('.vnav', vw).forEach(b => b.onclick = () => go(+b.dataset.step))
+  document.addEventListener('keydown', e => { if (!vw.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); go(e.key === 'ArrowDown' ? 1 : -1) } })
+  addEventListener('resize', () => { if (!vw.hidden && cur >= 0) vs.scrollTop = cur * vs.clientHeight })
   vids.forEach(v => v.onclick = () => v.paused ? v.play() : v.pause())
   vs.addEventListener('scroll', () => {
     if (vw.hidden) return
